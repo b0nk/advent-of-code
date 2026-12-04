@@ -2,7 +2,7 @@
 #include "nob.h"
 
 #define CFLAGS "-Wall", "-Wextra", "-pedantic", "-O2"
-#define CFLAGS_DEBUG "-Wall", "-Wextra", "-ggdb", "-pedantic"
+#define CFLAGS_DEBUG "-Wall", "-Wextra", "-pedantic", "-ggdb"
 #define CFLAGS_MATH "-lm"
 
 int main(int argc, char **argv) {
