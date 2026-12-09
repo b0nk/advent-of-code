@@ -1,0 +1,30 @@
+[
+  {
+    "label": "GDB: current day < input1",
+    "adapter": "GDB",
+    "request": "launch",
+    "build": {
+      "command": "cc",
+      "args": ["-Wall", "-Wextra", "-pedantic", "-ggdb", "-O0", "$ZED_FILENAME", "-lm"],
+      "cwd": "$ZED_DIRNAME"
+    },
+    "program": "$ZED_DIRNAME/a.out",
+    "args": "< input1",
+    "cwd": "$ZED_DIRNAME",
+    "stopAtBeginningOfMainSubprogram": false
+  },
+  {
+    "label": "GDB: current day < input2",
+    "adapter": "GDB",
+    "request": "launch",
+    "build": {
+      "command": "cc",
+      "args": ["-Wall", "-Wextra", "-pedantic", "-ggdb", "-O0", "$ZED_FILENAME", "-lm"],
+      "cwd": "$ZED_DIRNAME"
+    },
+    "program": "$ZED_DIRNAME/a.out",
+    "args": "< input2",
+    "cwd": "$ZED_DIRNAME",
+    "stopAtBeginningOfMainSubprogram": false
+  }
+]
