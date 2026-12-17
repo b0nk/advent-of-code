@@ -26,17 +26,57 @@ int main(void) {
 	char line[BUFSIZ];
 	int part1 = 0;
 	int part2 = 0;
-	int position = 0;
-	int length = 0;
 
 	while (fgets(line, BUFSIZ, stdin) != NULL) {
 		line[strcspn(line, "\n")] = 0;
-		length = strlen(line);
 	}
 
-	for(int i = 0; i < length; i++){
-		char instruction = line[i];
+	char instruction;
+	int position = 0;
+
+	for(int i = 0; line[i]; i++){
+		instruction = line[i];
 		part1 += get_distance(instruction, &position);
+	}
+
+	position = 0;
+	int remaining = strlen(line);
+	int count[PATTERN_SIZE] = {0};
+
+	//count occurrences
+	for (int i = 0; line[i]; i++) {
+		char *p = strchr(PATTERN, line[i]);
+		if (p != NULL) {
+			count[p - PATTERN] += 1;
+		}
+	}
+
+	int bestColor = -1;
+	int bestDistance = -1;
+
+	while (remaining > 0) {
+		bestColor = -1;
+		bestDistance = -1;
+
+		for (int c = 0; c < PATTERN_SIZE; c++) {
+			if (count[c] == 0) continue;
+
+			// cycles through
+			int distance = (c - position + PATTERN_SIZE) % PATTERN_SIZE;
+			if (distance == 0){
+				distance = PATTERN_SIZE;
+			}
+
+			if (distance > bestDistance) {
+				bestDistance = distance;
+				bestColor = c;
+			}
+		}
+
+		part2 += bestDistance;
+		position = bestColor;
+		count[bestColor]--;
+		remaining--;
 	}
 
 	printf("part1: %d\n", part1);
